@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Occupational Safety — Topic 1: Housekeeping & Accident Prevention</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --maroon: #7B1C2E;
+    --maroon-dark: #5A1320;
+    --maroon-light: #9E2438;
+    --gold: #C89B3C;
+    --gold-light: #E0B85A;
+    --gold-pale: #F5E6C0;
+    --cream: #FDF8F0;
+    --white: #FFFFFF;
+    --gray-100: #F4F1EC;
+    --gray-200: #E8E3DA;
+    --gray-400: #ADA79B;
+    --gray-600: #6B6459;
+    --gray-800: #2E2A24;
+    --success: #2E7D4F;
+    --success-light: #EBF5EF;
+    --danger: #8B1A1A;
+    --danger-light: #FCEAEA;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 2px 16px rgba(123,28,46,0.08);
+    --shadow-md: 0 4px 24px rgba(123,28,46,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--gray-800);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── ONBOARDING SCREEN ── */
+  #onboarding {
+    position: fixed; inset: 0;
+    background: var(--maroon);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 1000;
+    padding: 24px;
+  }
+  .ob-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 48px 40px;
+    max-width: 440px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.3);
+  }
+  .ob-badge {
+    display: inline-block;
+    background: var(--gold-pale);
+    color: var(--maroon);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .ob-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--maroon);
+    line-height: 1.25;
+    margin-bottom: 8px;
+  }
+  .ob-sub {
+    font-size: 14px;
+    color: var(--gray-600);
+    margin-bottom: 32px;
+  }
+  .ob-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-800);
+    text-align: left;
+    margin-bottom: 8px;
+  }
+  .ob-input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--gray-800);
+    background: var(--cream);
+    transition: border-color .2s;
+    margin-bottom: 20px;
+    outline: none;
+  }
+  .ob-input:focus { border-color: var(--maroon); }
+  .ob-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--maroon);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s, transform .1s;
+  }
+  .ob-btn:hover { background: var(--maroon-dark); }
+  .ob-btn:active { transform: scale(.98); }
+
+  /* ── MAIN LAYOUT ── */
+  #app { display: none; }
+  #app.visible { display: block; }
+
+  header {
+    background: var(--maroon);
+    padding: 0 24px;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    gap: 16px;
+  }
+  .header-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px;
+    color: var(--white);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .header-user {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.12);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    color: var(--gold-light);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .header-user-dot {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── NAV TABS ── */
+  .nav-wrap {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-200);
+    position: sticky; top: 60px; z-index: 90;
+  }
+  .nav-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex-shrink: 0;
+    padding: 14px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-600);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all .2s;
+    white-space: nowrap;
+    background: none; border-top: none; border-left: none; border-right: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .nav-tab:hover { color: var(--maroon); }
+  .nav-tab.active {
+    color: var(--maroon);
+    border-bottom-color: var(--maroon);
+    font-weight: 600;
+  }
+  .nav-tab .tab-check {
+    display: inline-block;
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    margin-left: 6px;
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .nav-tab.done .tab-check { opacity: 1; }
+
+  /* ── CONTENT SECTIONS ── */
+  .section { display: none; padding: 32px 24px 64px; max-width: 900px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  /* ── READING ── */
+  .reading-progress {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--gold-pale);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 28px;
+  }
+  .progress-bar-wrap {
+    flex: 1; height: 6px;
+    background: var(--gray-200);
+    border-radius: 3px; overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--maroon), var(--gold));
+    border-radius: 3px;
+    transition: width .4s ease;
+    width: 0%;
+  }
+  .progress-text { font-size: 12px; font-weight: 600; color: var(--maroon); white-space: nowrap; }
+
+  .reading-block {
+    background: var(--white);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: box-shadow .2s;
+  }
+  .reading-block:hover { box-shadow: var(--shadow-md); }
+  .reading-block-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 24px;
+    gap: 16px;
+  }
+  .reading-block-num {
+    width: 32px; height: 32px; flex-shrink: 0;
+    background: var(--maroon);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 600;
+  }
+  .reading-block-title {
+    flex: 1;
+    font-weight: 600; font-size: 15px;
+    color: var(--maroon);
+  }
+  .reading-block-arrow {
+    color: var(--gray-400); font-size: 20px;
+    transition: transform .3s;
+  }
+  .reading-block.open .reading-block-arrow { transform: rotate(180deg); }
+  .reading-block-body {
+    display: none;
+    padding: 0 24px 24px;
+    color: var(--gray-800);
+    font-size: 14.5px;
+    line-height: 1.8;
+  }
+  .reading-block.open .reading-block-body { display: block; }
+  .reading-block-body h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px; color: var(--maroon-dark);
+    margin: 20px 0 8px;
+  }
+  .reading-block-body ul { padding-left: 20px; margin: 8px 0 12px; }
+  .reading-block-body li { margin-bottom: 4px; }
+  .reading-block-body p { margin-bottom: 12px; }
+  .reading-block-body strong { color: var(--maroon-dark); font-weight: 600; }
+  .reading-block-body .highlight-box {
+    background: var(--gold-pale);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .reading-block-body .stat-box {
+    background: var(--maroon);
+    color: var(--white);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin: 16px 0;
+    text-align: center;
+  }
+  .stat-box .stat-num { font-family: 'DM Serif Display', serif; font-size: 42px; color: var(--gold-light); }
+  .stat-box .stat-label { font-size: 13px; opacity: .85; }
+
+  .read-done-btn {
+    display: block;
+    margin: 20px auto 0;
+    padding: 10px 24px;
+    background: var(--maroon);
+    color: var(--white);
+    border: none;
+    border-radius: 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .read-done-btn:hover { background: var(--maroon-dark); }
+  .read-done-btn.marked {
+    background: var(--success);
+  }
+
+  /* 5S grid */
+  .fives-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px; margin: 16px 0;
+  }
+  .fives-card {
+    background: var(--gray-100);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    border-top: 4px solid var(--maroon);
+  }
+  .fives-card .fc-s { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--maroon); }
+  .fives-card .fc-name { font-size: 13px; font-weight: 600; color: var(--gray-800); margin: 4px 0 2px; }
+  .fives-card .fc-tag { font-size: 12px; color: var(--gray-600); }
+  .fives-card .fc-desc { font-size: 12.5px; color: var(--gray-600); margin-top: 6px; }
+
+  /* ── FLASHCARDS ── */
+  .flashcard-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 24px;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .fc-counter { font-size: 13px; color: var(--gray-600); }
+  .fc-nav { display: flex; gap: 8px; }
+  .fc-nav button {
+    padding: 8px 18px;
+    border-radius: 20px;
+    border: 1.5px solid var(--maroon);
+    background: var(--white);
+    color: var(--maroon);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .fc-nav button:hover { background: var(--maroon); color: var(--white); }
+  .fc-nav button:disabled { opacity: .35; cursor: not-allowed; pointer-events: none; }
+
+  .flashcard-scene {
+    perspective: 1000px;
+    height: 240px;
+    cursor: pointer;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 480px) { .flashcard-scene { height: 200px; } }
+  .flashcard-inner {
+    position: relative;
+    width: 100%; height: 100%;
+    transform-style: preserve-3d;
+    transition: transform .5s cubic-bezier(.4,0,.2,1);
+  }
+  .flashcard-inner.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute; inset: 0;
+    backface-visibility: hidden;
+    border-radius: var(--radius);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 28px 32px;
+    text-align: center;
+  }
+  .fc-front {
+    background: var(--maroon);
+    box-shadow: var(--shadow-md);
+  }
+  .fc-back {
+    background: var(--white);
+    border: 2px solid var(--maroon);
+    box-shadow: var(--shadow-md);
+    transform: rotateY(180deg);
+  }
+  .fc-front-label { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 14px; }
+  .fc-front-term { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--white); line-height: 1.3; }
+  .fc-back-label { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--maroon); margin-bottom: 14px; }
+  .fc-back-def { font-size: 15px; color: var(--gray-800); line-height: 1.6; }
+  .fc-flip-hint { text-align: center; font-size: 12px; color: var(--gray-400); }
+
+  /* ── FILL IN THE BLANK ── */
+  .fitb-item {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .fitb-q {
+    font-size: 15px; line-height: 1.8;
+    color: var(--gray-800);
+    margin-bottom: 16px;
+  }
+  .fitb-blank {
+    display: inline-block;
+    min-width: 160px;
+    border: none;
+    border-bottom: 2px solid var(--maroon);
+    padding: 2px 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--maroon-dark);
+    background: transparent;
+    outline: none;
+    text-align: center;
+    transition: border-color .2s;
+  }
+  .fitb-blank:focus { border-bottom-color: var(--gold); }
+  .fitb-blank.correct { border-bottom-color: var(--success); color: var(--success); background: var(--success-light); border-radius: 4px 4px 0 0; }
+  .fitb-blank.wrong { border-bottom-color: var(--danger); color: var(--danger); background: var(--danger-light); border-radius: 4px 4px 0 0; }
+  .fitb-hint { font-size: 12px; color: var(--gray-400); margin-bottom: 12px; }
+  .fitb-feedback { font-size: 13px; margin-top: 10px; min-height: 20px; }
+  .fitb-feedback.ok { color: var(--success); font-weight: 600; }
+  .fitb-feedback.no { color: var(--danger); }
+  .fitb-check-btn {
+    padding: 8px 20px;
+    background: var(--gold);
+    color: var(--maroon-dark);
+    border: none;
+    border-radius: 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 700;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .fitb-check-btn:hover { background: var(--gold-light); }
+
+  /* ── QUIZ ── */
+  .quiz-intro {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 32px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+  }
+  .quiz-intro h2 { font-family: 'DM Serif Display', serif; font-size: 26px; color: var(--maroon); margin-bottom: 8px; }
+  .quiz-intro p { color: var(--gray-600); margin-bottom: 24px; }
+  .start-quiz-btn {
+    padding: 14px 40px;
+    background: var(--maroon);
+    color: var(--white);
+    border: none; border-radius: 30px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 700;
+    cursor: pointer;
+    transition: background .2s, transform .1s;
+    letter-spacing: .02em;
+  }
+  .start-quiz-btn:hover { background: var(--maroon-dark); }
+  .start-quiz-btn:active { transform: scale(.97); }
+
+  #quiz-area { display: none; }
+  .quiz-top {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 20px; flex-wrap: wrap; gap: 8px;
+  }
+  .quiz-q-num { font-size: 13px; color: var(--gray-600); }
+  .quiz-score-live {
+    font-size: 13px; font-weight: 600;
+    color: var(--maroon);
+    background: var(--gold-pale);
+    padding: 4px 14px;
+    border-radius: 20px;
+  }
+  .quiz-progress-bar {
+    height: 4px; background: var(--gray-200);
+    border-radius: 2px; overflow: hidden; margin-bottom: 24px;
+  }
+  .quiz-progress-fill {
+    height: 100%; background: var(--maroon);
+    border-radius: 2px; transition: width .3s;
+  }
+  .quiz-question-box {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .quiz-q-text { font-size: 16px; font-weight: 500; line-height: 1.6; color: var(--gray-800); margin-bottom: 20px; }
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-opt {
+    padding: 14px 18px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    background: var(--cream);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; color: var(--gray-800);
+    text-align: left;
+    transition: all .15s;
+    line-height: 1.5;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--maroon); background: var(--gold-pale); }
+  .quiz-opt.selected { border-color: var(--maroon); background: var(--gold-pale); color: var(--maroon-dark); font-weight: 500; }
+  .quiz-opt.correct { border-color: var(--success); background: var(--success-light); color: var(--success); font-weight: 600; }
+  .quiz-opt.wrong { border-color: var(--danger); background: var(--danger-light); color: var(--danger); text-decoration: line-through; }
+  .quiz-opt:disabled { cursor: default; }
+
+  .quiz-feedback {
+    font-size: 13.5px; min-height: 22px;
+    color: var(--gray-600); margin-bottom: 16px;
+    padding: 0 4px;
+  }
+  .quiz-feedback.ok { color: var(--success); font-weight: 600; }
+  .quiz-feedback.no { color: var(--danger); }
+
+  .quiz-next-btn {
+    padding: 12px 32px;
+    background: var(--maroon);
+    color: var(--white);
+    border: none; border-radius: 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 700;
+    cursor: pointer;
+    display: none;
+    transition: background .2s;
+  }
+  .quiz-next-btn:hover { background: var(--maroon-dark); }
+  .quiz-next-btn.visible { display: inline-block; }
+
+  /* ── RESULT / COMPLETION CARD ── */
+  #result-card { display: none; }
+  .result-wrap {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+  .result-header {
+    background: var(--maroon);
+    padding: 36px 32px 28px;
+    text-align: center;
+  }
+  .result-trophy { font-size: 48px; margin-bottom: 12px; }
+  .result-header h2 { font-family: 'DM Serif Display', serif; font-size: 26px; color: var(--white); margin-bottom: 4px; }
+  .result-header p { font-size: 14px; color: rgba(255,255,255,.75); }
+  .result-score-row {
+    display: flex; gap: 1px;
+    background: var(--gray-200);
+  }
+  .result-score-cell {
+    flex: 1;
+    background: var(--white);
+    padding: 20px 16px;
+    text-align: center;
+  }
+  .rsc-val { font-family: 'DM Serif Display', serif; font-size: 30px; color: var(--maroon); }
+  .rsc-label { font-size: 12px; color: var(--gray-600); margin-top: 2px; }
+  .result-body { padding: 28px 32px; }
+  .result-name-row {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--gold-pale);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    margin-bottom: 20px;
+  }
+  .result-name-label { font-size: 12px; color: var(--gray-600); }
+  .result-name-val { font-size: 17px; font-weight: 700; color: var(--maroon); }
+  .result-topic { font-size: 13px; color: var(--gray-600); margin-bottom: 4px; }
+  .result-date { font-size: 13px; color: var(--gray-600); margin-bottom: 24px; }
+  .result-breakdown { margin-bottom: 20px; }
+  .rb-title { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 12px; }
+  .rb-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-100);
+    font-size: 13.5px;
+  }
+  .rb-row:last-child { border-bottom: none; }
+  .rb-dot { width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; flex-shrink: 0; }
+  .rb-row-left { display: flex; align-items: center; color: var(--gray-800); }
+  .rb-tag {
+    font-size: 11px; font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+  }
+  .rb-tag.complete { background: var(--success-light); color: var(--success); }
+  .rb-tag.skip { background: var(--gray-100); color: var(--gray-400); }
+  .result-screenshot-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--gray-400);
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--gray-200);
+  }
+  .result-actions { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+  .ra-btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    min-width: 120px;
+    transition: all .15s;
+  }
+  .ra-primary { background: var(--maroon); color: var(--white); border: none; }
+  .ra-primary:hover { background: var(--maroon-dark); }
+  .ra-secondary { background: var(--white); color: var(--maroon); border: 2px solid var(--maroon); }
+  .ra-secondary:hover { background: var(--gold-pale); }
+
+  /* ── SECTION HEADER ── */
+  .section-head {
+    margin-bottom: 28px;
+  }
+  .section-head h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px; color: var(--maroon);
+    margin-bottom: 4px;
+  }
+  .section-head p { font-size: 14px; color: var(--gray-600); }
+
+  /* ── UTILITIES ── */
+  .gold-strip {
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+    border-radius: 2px;
+    margin-bottom: 24px;
+  }
+
+  @media (max-width: 600px) {
+    .section { padding: 24px 16px 64px; }
+    .ob-card { padding: 36px 24px; }
+    .reading-block-body { padding: 0 16px 20px; }
+    .reading-block-header { padding: 16px; }
+    .result-body { padding: 20px; }
+    .fc-front-term { font-size: 18px; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .section.active > * { animation: fadeUp .35s ease both; }
+  .section.active > *:nth-child(2) { animation-delay: .05s; }
+  .section.active > *:nth-child(3) { animation-delay: .1s; }
+  .section.active > *:nth-child(4) { animation-delay: .15s; }
+</style>
+</head>
+<body>
+
+<!-- ONBOARDING -->
+<div id="onboarding">
+  <div class="ob-card">
+    <div class="ob-badge">Study Module</div>
+    <h1 class="ob-title">Occupational Safety &amp; Health</h1>
+    <p class="ob-sub">Topic 1: Housekeeping &amp; Accident Prevention<br>Enter your name to begin.</p>
+    <label class="ob-label" for="nameInput">Your full name</label>
+    <input class="ob-input" id="nameInput" type="text" placeholder="e.g. Maria Santos" autocomplete="name" />
+    <button class="ob-btn" onclick="startApp()">Start Learning →</button>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+  <header>
+    <div class="header-inner">
+      <span class="header-title">Topic 1 · Housekeeping &amp; Accident Prevention</span>
+      <span class="header-user"><span class="header-user-dot"></span><span id="headerName">Learner</span></span>
+    </div>
+  </header>
+
+  <nav class="nav-wrap">
+    <div class="nav-inner">
+      <button class="nav-tab active" onclick="showTab('reading',this)" data-tab="reading">📖 Read<span class="tab-check"></span></button>
+      <button class="nav-tab" onclick="showTab('flashcards',this)" data-tab="flashcards">🃏 Flashcards<span class="tab-check"></span></button>
+      <button class="nav-tab" onclick="showTab('fitb',this)" data-tab="fitb">✏️ Fill in the Blank<span class="tab-check"></span></button>
+      <button class="nav-tab" onclick="showTab('quiz',this)" data-tab="quiz">🎯 Practice Quiz<span class="tab-check"></span></button>
+      <button class="nav-tab" onclick="showTab('results',this)" data-tab="results">🏅 My Progress<span class="tab-check"></span></button>
+    </div>
+  </nav>
+
+  <!-- ═══ READING ═══ -->
+  <section class="section active" id="sec-reading">
+    <div class="section-head">
+      <h1>Topic Reading</h1>
+      <p>Tap each section to expand and read. Mark it done when finished.</p>
+    </div>
+    <div class="gold-strip"></div>
+
+    <div class="reading-progress">
+      <span style="font-size:13px;color:var(--maroon);font-weight:600;">Reading progress</span>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="readProgressBar"></div></div>
+      <span class="progress-text" id="readProgressText">0 / 6</span>
+    </div>
+
+    <!-- Block 1 -->
+    <div class="reading-block" onclick="toggleBlock(this)">
+      <div class="reading-block-header">
+        <div class="reading-block-num">1</div>
+        <div class="reading-block-title">What is an Accident?</div>
+        <div class="reading-block-arrow">▾</div>
+      </div>
+      <div class="reading-block-body">
+        <p>An <strong>accident</strong> is an unexpected, unforeseen, unplanned and unwanted occurrence or event that causes damage or loss of materials or properties, injury or death.</p>
+        <h3>Common Types of Accidents</h3>
+        <ul>
+          <li>Fall from height and fall from the same level (slips and trips)</li>
+          <li>Struck against rigid structure, sharp or rough objects</li>
+          <li>Struck by falling objects</li>
+          <li>Caught in, on or in between objects</li>
+          <li>Electrocution</li>
+          <li>Fire</li>
+        </ul>
+        <div class="highlight-box">💡 <strong>Key idea:</strong> Accidents are <em>preventable</em> — they don't just happen by chance. Understanding their causes is the first step to prevention.</div>
+        <button class="read-done-btn" onclick="markDone(event, this, 0)">Mark as Done ✓</button>
+      </div>
+    </div>
+
+    <!-- Block 2 -->
+    <div class="reading-block" onclick="toggleBlock(this)">
+      <div class="reading-block-header">
+        <div class="reading-block-num">2</div>
+        <div class="reading-block-title">Costs of Accidents — The Iceberg Theory</div>
+        <div class="reading-block-arrow">▾</div>
+      </div>
+      <div class="reading-block-body">
+        <p>Accidents carry both <strong>direct</strong> and <strong>indirect</strong> costs. The Iceberg Theory explains that what you see (direct costs) is only the tip — the larger danger lies beneath.</p>
+        <h3>Direct Costs (visible tip)</h3>
+        <ul>
+          <li>Medical expenses for the injured worker</li>
+          <li>Insurance premiums</li>
+          <li>Penalty and litigation expenses</li>
+          <li>Replacement of damaged equipment and wasted materials</li>
+        </ul>
+        <h3>Indirect Costs (hidden mass below)</h3>
+        <ul>
+          <li>Lost productivity of the injured worker</li>
+          <li>Loss of productivity among other employees (work stoppage, curiosity)</li>
+          <li>Supervisors spending time on investigation instead of managing</li>
+          <li>Hiring and training replacement workers</li>
+          <li>Downtime due to equipment damage</li>
+          <li>Sorrow, physical pain, and psychological trauma</li>
+        </ul>
+        <button class="read-done-btn" onclick="markDone(event, this, 1)">Mark as Done ✓</button>
+      </div>
+    </div>
+
+    <!-- Block 3 -->
+    <div class="reading-block" onclick="toggleBlock(this)">
+      <div class="reading-block-header">
+        <div class="reading-block-num">3</div>
+        <div class="reading-block-title">Accident Causation — Unsafe Acts & Conditions</div>
+        <div class="reading-block-arrow">▾</div>
+      </div>
+      <div class="reading-block-body">
+        <p>Accidents are primarily caused by <strong>unsafe/unhealthy acts</strong> and <strong>unsafe/unhealthy conditions</strong> — not by fate or bad luck.</p>
+        <h3>Unsafe Act</h3>
+        <p>Any human action that violates a commonly accepted safe work procedure. Happens due to improper attitudes, physical limitations, or lack of knowledge/skills.</p>
+        <p><strong>Examples:</strong> horse playing, smoking in non-smoking areas, driving without a license, reporting to work under the influence of alcohol, not wearing PPE.</p>
+        <h3>Unsafe Condition</h3>
+        <p>The physical or chemical property of a material, machine or environment which could cause injury or damage.</p>
+        <p><strong>Examples:</strong> slippery floors, dusty areas, octopus wiring, protruding nails, congested plant layout, unguarded rotating machines.</p>
+        <div class="stat-box">
+          <div class="stat-num">98%</div>
+          <div class="stat-label">of workplace accidents are <strong>preventable</strong> — according to Herbert William Heinrich's study</div>
+          <div style="margin-top:10px;font-size:12px;opacity:.8;">88% from unsafe acts · 10% from unsafe conditions · Only 2% non-preventable</div>
+        </div>
+        <button class="read-done-btn" onclick="markDone(event, this, 2)">Mark as Done ✓</button>
+      </div>
+    </div>
+
+    <!-- Block 4 -->
+    <div class="reading-block" onclick="toggleBlock(this)">
+      <div class="reading-block-header">
+        <div class="reading-block-num">4</div>
+        <div class="reading-block-title">What is Housekeeping?</div>
+        <div class="reading-block-arrow">▾</div>
+      </div>
+      <div class="reading-block-body">
+        <p>Housekeeping is <strong>not just cleanliness</strong>. It includes keeping work areas neat and orderly, maintaining halls and floors free of hazards, and removing waste materials.</p>
+        <h3>Poor Housekeeping Looks Like:</h3>
+        <ul>
+          <li>Cluttered and poorly arranged areas</li>
+          <li>Blocked aisles and passageways</li>
+          <li>Excessive quantities of items; overcrowded shelves</li>
+          <li>Broken containers and damaged materials</li>
+          <li>Items getting rusty from non-use</li>
+        </ul>
+        <h3>Benefits of Good Housekeeping</h3>
+        <ul>
+          <li>Fewer tripping and slipping accidents</li>
+          <li>Decreased fire hazards</li>
+          <li>Better control of tools and materials</li>
+          <li>More efficient equipment maintenance</li>
+          <li>Improved morale and productivity</li>
+          <li>Better hygienic conditions</li>
+        </ul>
+        <div class="highlight-box">⚠️ <strong>Important:</strong> Housekeeping is <em>maintained</em>, not just "achieved." It must be done continuously throughout the shift — not just at the end.</div>
+        <button class="read-done-btn" onclick="markDone(event, this, 3)">Mark as Done ✓</button>
+      </div>
+    </div>
+
+    <!-- Block 5 -->
+    <div class="reading-block" onclick="toggleBlock(this)">
+      <div class="reading-block-header">
+        <div class="reading-block-num">5</div>
+        <div class="reading-block-title">The 5S System</div>
+        <div class="reading-block-arrow">▾</div>
+      </div>
+      <div class="reading-block-body">
+        <p>5S is a systematized approach to organizing work areas, keeping rules and standards, and maintaining discipline. It eliminates waste and improves efficiency.</p>
+        <div class="fives-grid">
+          <div class="fives-card">
+            <div class="fc-s">1S</div>
+            <div class="fc-name">Seiri / Sort</div>
+            <div class="fc-tag" style="color:var(--maroon);font-size:11px;font-weight:600;">Suriin</div>
+            <div class="fc-desc">Sort out unnecessary items and discard them. Make work easy by eliminating obstacles.</div>
+          </div>
+          <div class="fives-card">
+            <div class="fc-s">2S</div>
+            <div class="fc-name">Seiton / Systematize</div>
+            <div class="fc-tag" style="color:var(--maroon);font-size:11px;font-weight:600;">Sinupin</div>
+            <div class="fc-desc">Organize things. Frequently used items near point of use. Everything has a labeled place.</div>
+          </div>
+          <div class="fives-card">
+            <div class="fc-s">3S</div>
+            <div class="fc-name">Seiso / Sweep</div>
+            <div class="fc-tag" style="color:var(--maroon);font-size:11px;font-weight:600;">Simutin</div>
+            <div class="fc-desc">Sanitize and clean the workplace. Keep environmental conditions clean and safe.</div>
+          </div>
+          <div class="fives-card">
+            <div class="fc-s">4S</div>
+            <div class="fc-name">Seiketsu / Standardize</div>
+            <div class="fc-tag" style="color:var(--maroon);font-size:11px;font-weight:600;">Siguruhin</div>
+            <div class="fc-desc">Standardize what you are doing. Make good practices consistent across the workplace.</div>
+          </div>
+          <div class="fives-card">
+            <div class="fc-s">5S</div>
+            <div class="fc-name">Shitsuke / Self-Discipline</div>
+            <div class="fc-tag" style="color:var(--maroon);font-size:11px;font-weight:600;">Sariling Kusa</div>
+            <div class="fc-desc">Do the process without being told. Cultivate a culture where good habits are automatic.</div>
+          </div>
+        </div>
+        <h3>Roles in 5S</h3>
+        <ul>
+          <li><strong>Management:</strong> Provide equipment, include housekeeping in planning, maintain interest</li>
+          <li><strong>Supervisor:</strong> Constant checks, correct unusual situations immediately, plan orderliness</li>
+          <li><strong>Worker:</strong> Follow procedures, maintain orderly workplace, report unsafe conditions</li>
+        </ul>
+        <button class="read-done-btn" onclick="markDone(event, this, 4)">Mark as Done ✓</button>
+      </div>
+    </div>
+
+    <!-- Block 6 -->
+    <div class="reading-block" onclick="toggleBlock(this)">
+      <div class="reading-block-header">
+        <div class="reading-block-num">6</div>
+        <div class="reading-block-title">Implementing 5S — Steps & Audit</div>
+        <div class="reading-block-arrow">▾</div>
+      </div>
+      <div class="reading-block-body">
+        <h3>5 Steps of 5S Implementation</h3>
+        <ul>
+          <li><strong>Step 1 — Preparations:</strong> CEO understands and commits to 5S; organize 5S committee; train facilitators</li>
+          <li><strong>Step 2 — Announcement:</strong> CEO officially launches the program; publicize organizational chart</li>
+          <li><strong>Step 3 — Big Clean-Up Day:</strong> Divide premises into areas; everyone participates; provide tools</li>
+          <li><strong>Step 4 — Initial Seiri:</strong> Establish disposal standards; apply disposal notices; dispose unnecessary items</li>
+          <li><strong>Step 5 — Periodic 5S Audits:</strong> Conduct regular evaluations; reward groups; organize competitions</li>
+        </ul>
+        <h3>Factors for 5S Success</h3>
+        <ul>
+          <li>Strong sponsorship and leadership of CEO</li>
+          <li>Active 5S committee and promoter</li>
+          <li>Good launching activity</li>
+          <li>Regular audits and good documentation</li>
+          <li>Competition among departments</li>
+        </ul>
+        <h3>Factors that Hinder 5S</h3>
+        <ul>
+          <li>Lack of top management support</li>
+          <li>5S treated as a one-time project</li>
+          <li>Implementation through orders only</li>
+          <li>Emphasis on immediate results</li>
+        </ul>
+        <button class="read-done-btn" onclick="markDone(event, this, 5)">Mark as Done ✓</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FLASHCARDS ═══ -->
+  <section class="section" id="sec-flashcards">
+    <div class="section-head">
+      <h1>Flashcards</h1>
+      <p>Tap the card to reveal the definition. Use the arrows to navigate.</p>
+    </div>
+    <div class="gold-strip"></div>
+
+    <div class="flashcard-meta">
+      <span class="fc-counter" id="fcCounter">Card 1 of 12</span>
+      <div class="fc-nav">
+        <button id="fcPrev" onclick="fcNav(-1)" disabled>← Prev</button>
+        <button id="fcNext" onclick="fcNav(1)">Next →</button>
+      </div>
+    </div>
+
+    <div class="flashcard-scene" onclick="flipCard()">
+      <div class="flashcard-inner" id="flashcardInner">
+        <div class="fc-face fc-front">
+          <div class="fc-front-label">Term / Concept</div>
+          <div class="fc-front-term" id="fcTerm">Accident</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-back-label">Definition</div>
+          <div class="fc-back-def" id="fcDef">Loading...</div>
+        </div>
+      </div>
+    </div>
+    <p class="fc-flip-hint">Tap card to flip · Arrow keys also work</p>
+  </section>
+
+  <!-- ═══ FILL IN THE BLANK ═══ -->
+  <section class="section" id="sec-fitb">
+    <div class="section-head">
+      <h1>Fill in the Blank</h1>
+      <p>Complete each sentence using what you've learned. Type your answer and check it.</p>
+    </div>
+    <div class="gold-strip"></div>
+
+    <div id="fitb-container"></div>
+  </section>
+
+  <!-- ═══ QUIZ ═══ -->
+  <section class="section" id="sec-quiz">
+    <div class="quiz-intro" id="quiz-intro">
+      <h2>Practice Quiz</h2>
+      <p>15 multiple-choice questions drawn from the handout.<br>Answers are revealed after each question.</p>
+      <button class="start-quiz-btn" onclick="startQuiz()">Begin Quiz →</button>
+    </div>
+
+    <div id="quiz-area">
+      <div class="quiz-top">
+        <span class="quiz-q-num" id="quizQNum">Question 1 of 15</span>
+        <span class="quiz-score-live" id="quizScoreLive">Score: 0</span>
+      </div>
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill" style="width:0%"></div></div>
+      <div class="quiz-question-box">
+        <div class="quiz-q-text" id="quizQText"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+      </div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <button class="quiz-next-btn" id="quizNextBtn" onclick="nextQuestion()">Next Question →</button>
+    </div>
+  </section>
+
+  <!-- ═══ RESULTS ═══ -->
+  <section class="section" id="sec-results">
+    <div class="section-head">
+      <h1>My Progress</h1>
+      <p>View your completion card and share your accomplishment.</p>
+    </div>
+    <div class="gold-strip"></div>
+
+    <div id="result-placeholder" style="background:var(--white);border-radius:var(--radius);padding:40px;text-align:center;box-shadow:var(--shadow);">
+      <div style="font-size:40px;margin-bottom:12px;">📋</div>
+      <p style="color:var(--gray-600);font-size:14px;">Complete at least the quiz to see your progress card here.</p>
+    </div>
+
+    <div id="result-card">
+      <div class="result-wrap" id="resultCardInner">
+        <div class="result-header">
+          <div class="result-trophy" id="resultTrophy">🏅</div>
+          <h2>Completion Record</h2>
+          <p>Occupational Safety &amp; Health — Topic 1</p>
+        </div>
+        <div class="result-score-row">
+          <div class="result-score-cell">
+            <div class="rsc-val" id="rscQuizScore">—</div>
+            <div class="rsc-label">Quiz Score</div>
+          </div>
+          <div class="result-score-cell">
+            <div class="rsc-val" id="rscFITB">—</div>
+            <div class="rsc-label">Fill-in-Blank</div>
+          </div>
+          <div class="result-score-cell">
+            <div class="rsc-val" id="rscRead">—</div>
+            <div class="rsc-label">Sections Read</div>
+          </div>
+        </div>
+        <div class="result-body">
+          <div class="result-name-row">
+            <div>
+              <div class="result-name-label">Learner</div>
+              <div class="result-name-val" id="resultNameVal">—</div>
+            </div>
+          </div>
+          <div class="result-topic">Topic: Housekeeping &amp; Accident Prevention</div>
+          <div class="result-date" id="resultDate">Date: —</div>
+          <div class="result-breakdown">
+            <div class="rb-title">Activity Breakdown</div>
+            <div class="rb-row">
+              <div class="rb-row-left"><div class="rb-dot" style="background:var(--maroon)"></div>Reading (6 sections)</div>
+              <span class="rb-tag" id="rbRead">—</span>
+            </div>
+            <div class="rb-row">
+              <div class="rb-row-left"><div class="rb-dot" style="background:var(--gold)"></div>Flashcards (12 cards)</div>
+              <span class="rb-tag" id="rbFlash">—</span>
+            </div>
+            <div class="rb-row">
+              <div class="rb-row-left"><div class="rb-dot" style="background:var(--gray-400)"></div>Fill in the Blank (8 items)</div>
+              <span class="rb-tag" id="rbFITB">—</span>
+            </div>
+            <div class="rb-row">
+              <div class="rb-row-left"><div class="rb-dot" style="background:var(--success)"></div>Practice Quiz (15 items)</div>
+              <span class="rb-tag" id="rbQuiz">—</span>
+            </div>
+          </div>
+          <div class="result-screenshot-note">📸 Screenshot this card to save your progress</div>
+        </div>
+      </div>
+      <div class="result-actions">
+        <button class="ra-btn ra-primary" onclick="retakeQuiz()">Retake Quiz</button>
+        <button class="ra-btn ra-secondary" onclick="updateResultCard()">Refresh Card</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+// ── STATE ──
+let userName = '';
+let readDone = [false,false,false,false,false,false];
+let fcIndex = 0;
+let fcFlipped = false;
+let fitbScores = {};
+let quizActive = false;
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+let flashcardsSeen = false;
+let quizCompleted = false;
+let fitbCompleted = false;
+
+// ── FLASHCARD DATA ──
+const flashcards = [
+  { term: 'Accident', def: 'An unexpected, unforeseen, unplanned and unwanted occurrence that causes damage, injury, or death.' },
+  { term: 'Unsafe Act', def: 'Any human action that violates a commonly accepted safe work procedure or standard operating procedure. Caused by improper attitudes, physical limitations, or lack of knowledge.' },
+  { term: 'Unsafe Condition', def: 'The physical or chemical property of a material, machine, or environment which could possibly cause injury, damage property, or disrupt operations.' },
+  { term: 'Iceberg Theory (Accidents)', def: 'The theory that direct costs (medical, equipment) are just the tip. The larger hidden mass represents indirect costs — lost productivity, hiring replacements, psychological impact.' },
+  { term: 'Direct Cost of Accident', def: 'Visible expenses: medical expenses, insurance premiums, penalty/litigation expenses, replacement of damaged equipment.' },
+  { term: 'Indirect Cost of Accident', def: 'Hidden costs: lost productivity, supervisors investigating instead of managing, hiring replacements, downtime, psychological hardship.' },
+  { term: 'Heinrich\'s Law', def: 'Herbert William Heinrich found 98% of workplace accidents are preventable. Of these, 88% are due to unsafe acts and 10% to unsafe conditions; only 2% are non-preventable.' },
+  { term: 'Housekeeping (OSH)', def: 'Not just cleanliness — it includes keeping areas neat and orderly, maintaining floors free of hazards, removing waste, and paying attention to storage, layout, and maintenance.' },
+  { term: '5S', def: 'A systematized approach to organizing work areas, keeping rules and standards, and maintaining discipline. The five S\'s are: Seiri, Seiton, Seiso, Seiketsu, Shitsuke.' },
+  { term: 'Seiri (Sort / Suriin)', def: 'The first S — sort out unnecessary items and discard them. Eliminate obstacles and prevent faulty operations caused by unnecessary items.' },
+  { term: 'Seiton (Systematize / Sinupin)', def: 'The second S — organize and arrange items so they can be found and retrieved easily. Frequently used items near point of use; FIFO method for storage.' },
+  { term: 'Shitsuke (Self-Discipline / Sariling Kusa)', def: 'The fifth S — maintain the 5S process without being told. Cultivate the habit of good housekeeping as an automatic, self-motivated practice.' },
+];
+
+// ── FILL IN THE BLANK DATA ──
+const fitbItems = [
+  { before: 'An accident is an unexpected, unforeseen, unplanned and unwanted occurrence that causes damage or loss of materials, injury or', blank: 'death', after: '.', hint: 'The most serious outcome of an accident' },
+  { before: 'According to Herbert William Heinrich,', blank: '98%', after: 'of workplace accidents are preventable.', hint: 'A percentage close to 100%' },
+  { before: 'The primary causes of accidents are unsafe/unhealthy acts and', blank: 'conditions', after: '.', hint: 'The physical state of the workplace' },
+  { before: 'The Iceberg Theory explains that', blank: 'indirect', after: 'costs of accidents are larger and more dangerous than direct costs.', hint: 'The costs that are hidden below the surface' },
+  { before: '5S is a systematized approach to organizing work areas, keeping rules and standards, and maintaining', blank: 'discipline', after: '.', hint: 'The last word in the 5S philosophy description' },
+  { before: 'Seiri, the first S, means sorting out unnecessary items and', blank: 'discarding', after: 'them.', hint: 'What you do with items you no longer need' },
+  { before: 'Shitsuke, the fifth S, means', blank: 'self-discipline', after: '— doing the housekeeping process without being told.', hint: 'Filipino term: Sariling Kusa' },
+  { before: 'Good housekeeping is not just cleanliness — it must be', blank: 'maintained', after: ', not just achieved, throughout the entire shift.', hint: 'The opposite of a one-time cleanup' },
+];
+
+// ── QUIZ DATA (15 questions) ──
+const quizData = [
+  { q: 'Which of the following is NOT considered a common type of accident?', opts: ['Fall from height', 'Electrocution', 'Slip and trip', 'Exposure to toxic substances'], ans: 3 },
+  { q: 'What is an example of an indirect cost of an accident?', opts: ['Medical expenses for injured workers', 'Replacement of damaged equipment', 'Lost productivity among other employees', 'Penalty and litigation expenses'], ans: 2 },
+  { q: 'What is the primary cause of accidents in the workplace?', opts: ['Unsafe and unhealthy acts and conditions', 'Lack of training', 'Insufficient safety equipment', 'Natural disasters'], ans: 0 },
+  { q: 'Which of these is an example of an unsafe act?', opts: ['Dusty work area', 'Slippery and wet floors', 'Driving without a license', 'Protruding nails and sharp objects'], ans: 2 },
+  { q: 'According to Herbert William Heinrich\'s study, what percentage of workplace accidents are preventable?', opts: ['2%', '10%', '88%', '98%'], ans: 3 },
+  { q: 'What does "good housekeeping" include beyond just cleanliness?', opts: ['Memorizing Japanese terms', 'Keeping areas neat, halls free of hazards, and removing waste', 'Cleaning only at the end of the shift', 'Painting the walls regularly'], ans: 1 },
+  { q: 'What do the seven wastes that good housekeeping eliminates include?', opts: ['Clutter, dirt, and rust only', 'Damaged materials and broken containers only', 'Excessive quantities of items and blocked aisles only', 'All of the above'], ans: 3 },
+  { q: 'What does the first S in 5S (Seiri/Suriin) mean?', opts: ['Systematize things', 'Sanitize the workplace', 'Sort out unnecessary items and discard them', 'Set standards for work areas'], ans: 2 },
+  { q: 'What does the fifth S in 5S (Shitsuke/Sariling Kusa) mean?', opts: ['Sanitize the workplace', 'Set standards for work areas', 'Self-discipline: doing the process without being told', 'Simplify work areas'], ans: 2 },
+  { q: 'Which step of 5S implementation involves the CEO\'s commitment and organizing the 5S committee?', opts: ['Step 1: Preparations', 'Step 2: Announcement', 'Step 3: Big clean-up day', 'Step 4: Initial Seiri'], ans: 0 },
+  { q: 'What is the purpose of visual control in the 5S methodology?', opts: ['To provide clean-up schedules', 'To maintain constant housekeeping checks', 'To make rules easy to follow through visual aids, differentiating normal from abnormal', 'To identify areas for improvement'], ans: 2 },
+  { q: 'Which of the following is a factor that HINDERS the success of 5S?', opts: ['Regular audits', 'Good documentation', '5S treated as a one-time project', 'Strong CEO leadership'], ans: 2 },
+  { q: 'According to the Iceberg Theory, which type of accident cost is larger and more damaging?', opts: ['Direct costs', 'Indirect costs', 'Medical costs', 'Legal costs'], ans: 1 },
+  { q: 'What should workers do when they notice an unsafe condition at work?', opts: ['Ignore it if it seems minor', 'Fix it themselves without telling anyone', 'Report it to supervisors', 'Wait for the annual inspection'], ans: 2 },
+  { q: 'Why is it important to be specific when identifying unsafe acts and conditions?', opts: ['It makes reports longer and more impressive', 'Specific identification leads to accurate recommendations to management', 'General terms are easier for workers to understand', 'ANSI requires general terms only'], ans: 1 },
+];
+
+// ── ONBOARDING ──
+function startApp() {
+  const n = document.getElementById('nameInput').value.trim();
+  if (!n) { document.getElementById('nameInput').focus(); return; }
+  userName = n;
+  document.getElementById('headerName').textContent = n;
+  document.getElementById('onboarding').style.display = 'none';
+  const app = document.getElementById('app');
+  app.classList.add('visible');
+  buildFITB();
+}
+document.getElementById('nameInput').addEventListener('keydown', e => { if (e.key === 'Enter') startApp(); });
+
+// ── TAB NAVIGATION ──
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'results') updateResultCard();
+  if (id === 'flashcards') { flashcardsSeen = true; updateFCCard(); }
+}
+
+// ── READING ──
+function toggleBlock(el) {
+  el.classList.toggle('open');
+}
+function markDone(e, btn, idx) {
+  e.stopPropagation();
+  readDone[idx] = true;
+  btn.textContent = '✓ Done!';
+  btn.classList.add('marked');
+  btn.disabled = true;
+  const doneCount = readDone.filter(Boolean).length;
+  document.getElementById('readProgressBar').style.width = (doneCount / 6 * 100) + '%';
+  document.getElementById('readProgressText').textContent = doneCount + ' / 6';
+  if (doneCount === 6) {
+    document.querySelector('[data-tab="reading"]').classList.add('done');
+  }
+}
+
+// ── FLASHCARDS ──
+function updateFCCard() {
+  const fc = flashcards[fcIndex];
+  document.getElementById('fcTerm').textContent = fc.term;
+  document.getElementById('fcDef').textContent = fc.def;
+  document.getElementById('fcCounter').textContent = 'Card ' + (fcIndex + 1) + ' of ' + flashcards.length;
+  document.getElementById('fcPrev').disabled = fcIndex === 0;
+  document.getElementById('fcNext').disabled = fcIndex === flashcards.length - 1;
+  // reset flip
+  document.getElementById('flashcardInner').classList.remove('flipped');
+  fcFlipped = false;
+}
+function flipCard() {
+  fcFlipped = !fcFlipped;
+  document.getElementById('flashcardInner').classList.toggle('flipped', fcFlipped);
+}
+function fcNav(dir) {
+  fcIndex = Math.max(0, Math.min(flashcards.length - 1, fcIndex + dir));
+  if (fcIndex === flashcards.length - 1) {
+    document.querySelector('[data-tab="flashcards"]').classList.add('done');
+  }
+  updateFCCard();
+}
+document.addEventListener('keydown', e => {
+  const fs = document.getElementById('sec-flashcards');
+  if (!fs.classList.contains('active')) return;
+  if (e.key === 'ArrowRight') fcNav(1);
+  if (e.key === 'ArrowLeft') fcNav(-1);
+  if (e.key === ' ') { e.preventDefault(); flipCard(); }
+});
+
+// ── FILL IN THE BLANK ──
+function buildFITB() {
+  const cont = document.getElementById('fitb-container');
+  cont.innerHTML = '';
+  fitbItems.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'fitb-item';
+    div.innerHTML = `
+      <div class="fitb-q">${item.before} <input class="fitb-blank" id="fitb-${i}" placeholder="___" autocomplete="off" spellcheck="false" /> ${item.after}</div>
+      <div class="fitb-hint">Hint: ${item.hint}</div>
+      <button class="fitb-check-btn" onclick="checkFITB(${i})">Check ✓</button>
+      <div class="fitb-feedback" id="fitb-fb-${i}"></div>
+    `;
+    cont.appendChild(div);
+  });
+}
+function checkFITB(i) {
+  const inp = document.getElementById('fitb-' + i);
+  const fb = document.getElementById('fitb-fb-' + i);
+  const answer = fitbItems[i].blank.toLowerCase();
+  const val = inp.value.trim().toLowerCase();
+  if (!val) { fb.textContent = 'Please type an answer first.'; fb.className = 'fitb-feedback'; return; }
+  const correct = val === answer || answer.includes(val) || val.includes(answer.split(' ')[0]);
+  if (correct) {
+    inp.classList.add('correct'); inp.classList.remove('wrong');
+    fb.textContent = '✓ Correct! Answer: ' + fitbItems[i].blank;
+    fb.className = 'fitb-feedback ok';
+    fitbScores[i] = true;
+  } else {
+    inp.classList.add('wrong'); inp.classList.remove('correct');
+    fb.textContent = '✗ Not quite. The answer is: ' + fitbItems[i].blank;
+    fb.className = 'fitb-feedback no';
+    fitbScores[i] = false;
+  }
+  const tried = Object.keys(fitbScores).length;
+  if (tried >= fitbItems.length) {
+    fitbCompleted = true;
+    document.querySelector('[data-tab="fitb"]').classList.add('done');
+  }
+}
+
+// ── QUIZ ──
+function startQuiz() {
+  quizIndex = 0; quizScore = 0; quizAnswered = false;
+  document.getElementById('quiz-intro').style.display = 'none';
+  document.getElementById('quiz-area').style.display = 'block';
+  renderQuestion();
+}
+function renderQuestion() {
+  const q = quizData[quizIndex];
+  document.getElementById('quizQNum').textContent = 'Question ' + (quizIndex + 1) + ' of ' + quizData.length;
+  document.getElementById('quizScoreLive').textContent = 'Score: ' + quizScore;
+  document.getElementById('quizProgressFill').style.width = ((quizIndex / quizData.length) * 100) + '%';
+  document.getElementById('quizQText').textContent = q.q;
+  document.getElementById('quizFeedback').textContent = '';
+  document.getElementById('quizFeedback').className = 'quiz-feedback';
+  document.getElementById('quizNextBtn').classList.remove('visible');
+  quizAnswered = false;
+
+  const optsEl = document.getElementById('quizOptions');
+  optsEl.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt';
+    btn.textContent = String.fromCharCode(65 + i) + '. ' + opt;
+    btn.onclick = () => selectAnswer(i);
+    optsEl.appendChild(btn);
+  });
+}
+function selectAnswer(selected) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const q = quizData[quizIndex];
+  const opts = document.querySelectorAll('.quiz-opt');
+  opts.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === q.ans) btn.classList.add('correct');
+    else if (i === selected) btn.classList.add('wrong');
+  });
+  const fb = document.getElementById('quizFeedback');
+  if (selected === q.ans) {
+    quizScore++;
+    fb.textContent = '✓ Correct!';
+    fb.className = 'quiz-feedback ok';
+  } else {
+    fb.textContent = '✗ Incorrect. The correct answer is: ' + q.opts[q.ans];
+    fb.className = 'quiz-feedback no';
+  }
+  document.getElementById('quizScoreLive').textContent = 'Score: ' + quizScore;
+  const nextBtn = document.getElementById('quizNextBtn');
+  nextBtn.textContent = quizIndex < quizData.length - 1 ? 'Next Question →' : 'See Results →';
+  nextBtn.classList.add('visible');
+}
+function nextQuestion() {
+  quizIndex++;
+  if (quizIndex >= quizData.length) {
+    showQuizResults();
+  } else {
+    renderQuestion();
+  }
+}
+function showQuizResults() {
+  quizCompleted = true;
+  document.querySelector('[data-tab="quiz"]').classList.add('done');
+  showTab('results', document.querySelector('[data-tab="results"]'));
+}
+function retakeQuiz() {
+  document.getElementById('quiz-intro').style.display = 'block';
+  document.getElementById('quiz-area').style.display = 'none';
+  quizScore = 0; quizIndex = 0;
+  showTab('quiz', document.querySelector('[data-tab="quiz"]'));
+}
+
+// ── RESULTS ──
+function updateResultCard() {
+  document.getElementById('resultNameVal').textContent = userName || '—';
+  document.getElementById('resultDate').textContent = 'Date: ' + new Date().toLocaleDateString('en-PH', { year: 'numeric', month: 'long', day: 'numeric' });
+
+  const readCount = readDone.filter(Boolean).length;
+  const fitbCount = Object.values(fitbScores).filter(Boolean).length;
+  const fitbTried = Object.keys(fitbScores).length;
+
+  document.getElementById('rscRead').textContent = readCount + '/6';
+  document.getElementById('rscFITB').textContent = fitbCompleted ? fitbCount + '/' + fitbItems.length : '—';
+  document.getElementById('rscQuizScore').textContent = quizCompleted ? quizScore + '/' + quizData.length : '—';
+
+  // breakdown tags
+  const setTag = (id, done, label) => {
+    const el = document.getElementById(id);
+    el.textContent = done ? label : 'Not yet';
+    el.className = 'rb-tag ' + (done ? 'complete' : 'skip');
+  };
+  setTag('rbRead', readCount === 6, 'Complete');
+  setTag('rbFlash', flashcardsSeen, 'Viewed');
+  setTag('rbFITB', fitbCompleted, fitbCount + '/' + fitbItems.length + ' correct');
+  setTag('rbQuiz', quizCompleted, quizScore + '/' + quizData.length);
+
+  // trophy
+  let trophy = '📋';
+  if (quizCompleted) {
+    const pct = quizScore / quizData.length;
+    if (pct >= 0.9) trophy = '🏆';
+    else if (pct >= 0.7) trophy = '🥇';
+    else if (pct >= 0.5) trophy = '🥈';
+    else trophy = '📚';
+  }
+  document.getElementById('resultTrophy').textContent = trophy;
+
+  document.getElementById('result-placeholder').style.display = quizCompleted ? 'none' : 'block';
+  document.getElementById('result-card').style.display = quizCompleted ? 'block' : 'none';
+}
+
+// init
+updateFCCard();
+</script>
+</body>
+</html>
